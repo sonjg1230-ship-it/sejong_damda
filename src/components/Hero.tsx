@@ -34,7 +34,7 @@ export function Hero({ onOpenPartner }: HeroProps) {
               className="h-[7px] w-[7px] rounded-full bg-terra shadow-[0_0_0_4px_rgba(217,107,39,0.15)]"
               aria-hidden="true"
             />
-            <span>11월 마지막 주 · 세종 6개 동</span>
+            <span>11월 마지막 주 · 세종시 전체</span>
           </span>
 
           <h1 className="mt-4.5 text-[clamp(31px,6.4vw,54px)] font-extrabold leading-[1.16] tracking-[-0.045em] text-ink">
