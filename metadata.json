@@ -1,0 +1,6 @@
+{
+  "name": "세종담다 — 세종 로컬 공동구매",
+  "description": "세종의 특산물·떡·빵·공예를 이웃과 함께 사는 로컬 공동구매. 목표 인원이 모이면 공구 성사, 동네에서 픽업.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
