@@ -111,7 +111,7 @@ export function PartnerBannerSection({ onOpenPartner }: PartnerBannerSectionProp
                   동네 배너·카드 노출
                 </b>
                 <span className="mt-0.5 block text-[11.5px] leading-[1.45] text-[#C6D2C9]">
-                  세종 6개 동 주민에게 가게를 알릴 수 있어요.
+                  세종시 전체 주민에게 가게를 알릴 수 있어요.
                 </span>
               </div>
             </div>

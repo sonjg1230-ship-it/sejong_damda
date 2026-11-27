@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { CONFIG, PRODUCTS } from '../data/config';
 
 interface HeroProps {
@@ -5,9 +6,24 @@ interface HeroProps {
 }
 
 export function Hero({ onOpenPartner }: HeroProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
   const totalPeople = PRODUCTS.reduce((sum, p) => sum + p.people, 0);
   const vendorCount = new Set(PRODUCTS.map((p) => p.vendor)).size;
   const adsCount = CONFIG.PARTNER_ADS.length;
+
+  useEffect(() => {
+    if (paused || PRODUCTS.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % PRODUCTS.length);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const activeProduct = PRODUCTS[activeIndex] ?? PRODUCTS[0];
+  const nextProduct = PRODUCTS[(activeIndex + 1) % PRODUCTS.length] ?? PRODUCTS[0];
+  const remaining = Math.max(0, activeProduct.target - activeProduct.people);
 
   return (
     <section className="pt-6.5 pb-2 min-[980px]:pt-13 min-[980px]:pb-6.5">
@@ -89,49 +105,93 @@ export function Hero({ onOpenPartner }: HeroProps) {
           </div>
         </div>
 
-        <div className="relative min-[561px]:pb-[58px]">
+        <div
+          className="relative min-[561px]:pb-[58px]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
           <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-cream-3 shadow-card-hover">
-            <img
-              src="/images/strawberry.webp"
-              alt="이번 주 공구 상품, 겨울 설향 딸기"
-              width={880}
-              height={880}
-              className="h-full w-full object-cover"
-            />
+            {PRODUCTS.map((product, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <img
+                  key={product.id}
+                  src={product.img}
+                  alt={`이번 주 공구 상품, ${product.name}`}
+                  width={880}
+                  height={880}
+                  className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
+                    isActive
+                      ? 'z-1 scale-100 opacity-100'
+                      : 'pointer-events-none z-0 scale-[1.03] opacity-0'
+                  }`}
+                />
+              );
+            })}
+
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#141A16]/45"
+              className="pointer-events-none absolute inset-0 z-1 bg-gradient-to-b from-black/10 via-transparent to-[#141A16]/55"
             />
+
+            {/* 순차 슬라이드 인디케이터 */}
+            <div
+              className="absolute top-3.5 left-3.5 z-3 flex items-center gap-1.5 rounded-full bg-black/30 px-2.5 py-1.5 backdrop-blur-xs"
+              role="tablist"
+              aria-label="이번 주 공구 이미지 순서"
+            >
+              {PRODUCTS.map((product, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={product.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`${idx + 1}번째 공구: ${product.name}`}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive ? 'w-5 bg-white' : 'w-1.5 bg-white/55 hover:bg-white/85'
+                    }`}
+                  />
+                );
+              })}
+              <span className="ml-1 text-[10.5px] font-bold text-white/95 tabular-nums">
+                {activeIndex + 1}/{PRODUCTS.length}
+              </span>
+            </div>
+
             <div className="absolute bottom-4 left-4.5 right-auto z-2 text-left text-[13.5px] font-bold tracking-[-0.02em] text-white drop-shadow min-[561px]:left-auto min-[561px]:right-4.5 min-[561px]:max-w-[58%] min-[561px]:text-right">
               이번 주 공구
-              <span className="mt-0.5 block text-[11.5px] font-medium opacity-90">
-                아름동 · 아름농원 / 설향 딸기 2kg
+              <span className="mt-0.5 block text-[11.5px] font-medium opacity-95">
+                {activeProduct.dong} · {activeProduct.vendor} / {activeProduct.name}
               </span>
             </div>
           </div>
 
           <div
-            className="absolute bottom-0 -left-2 hidden aspect-square w-[37%] max-w-[190px] overflow-hidden rounded-[20px] border-[7px] border-cream bg-cream-3 shadow-card min-[561px]:block"
+            className="absolute bottom-0 -left-2 z-2 hidden aspect-square w-[37%] max-w-[190px] overflow-hidden rounded-[20px] border-[7px] border-cream bg-cream-3 shadow-card min-[561px]:block"
             aria-hidden="true"
           >
             <img
-              src="/images/craft.webp"
+              key={nextProduct.id}
+              src={nextProduct.img}
               alt=""
               width={880}
               height={880}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-opacity duration-500"
             />
           </div>
 
           <div className="absolute top-2.5 right-2.5 z-3 flex items-center gap-2 rounded-[14px] bg-white/95 px-3 py-2 shadow-card-hover backdrop-blur-sm min-[561px]:top-3.5 min-[561px]:gap-2.5 min-[561px]:rounded-2xl min-[561px]:px-3.5 min-[561px]:py-2.5">
             <b className="grid h-[34px] w-[34px] flex-none place-items-center rounded-xl bg-terra-soft text-[13px] tracking-[-0.04em] text-terra-2 min-[561px]:h-10 min-[561px]:w-10 min-[561px]:text-[15px]">
-              D-2
+              {activeProduct.deadline}
             </b>
             <span className="text-[11.5px] font-semibold leading-[1.35] text-ink-2">
-              <em className="block text-[12.5px] font-extrabold not-italic tracking-[-0.02em] text-ink">
-                딸기 공구 마감 임박
+              <em className="block max-w-[140px] truncate text-[12.5px] font-extrabold not-italic tracking-[-0.02em] text-ink">
+                {activeProduct.name}
               </em>
-              2명 더 모이면 완료
+              {remaining > 0 ? `${remaining}명 더 모이면 완료` : '목표 인원 달성!'}
             </span>
           </div>
         </div>
