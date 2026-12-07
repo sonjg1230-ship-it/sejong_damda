@@ -16,6 +16,7 @@ const NAV_ITEMS = [
   { href: '#offers', label: '이번 주 공구' },
   { href: '#pickup-map', label: '픽업 지도' },
   { href: '#reviews', label: '이웃 후기' },
+  { href: '#pickup-gallery', label: '픽업 인증' },
   { href: '#ads', label: '동네 혜택' },
   { href: '#how', label: '진행 안내' },
   { href: '#partner', label: '입점·광고' },
@@ -73,7 +74,7 @@ export function Header({
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 min-[900px]:flex" aria-label="주요 메뉴">
+        <nav className="hidden items-center gap-0.5 min-[960px]:flex xl:gap-1" aria-label="주요 메뉴">
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.href;
             return (
@@ -82,7 +83,7 @@ export function Header({
                 href={item.href}
                 onClick={() => setActiveNav(item.href)}
                 aria-current={isActive ? 'location' : undefined}
-                className={`whitespace-nowrap rounded-[10px] px-3 py-2 text-[14px] transition-colors active:bg-terra active:text-white ${
+                className={`whitespace-nowrap rounded-[10px] px-2.5 py-2 text-[13.5px] transition-colors active:bg-terra active:text-white xl:px-3 xl:text-[14px] ${
                   isActive
                     ? 'bg-terra-soft font-bold text-terra-2 ring-1 ring-terra/25'
                     : 'font-semibold text-ink-2 hover:bg-cream-2/80 hover:text-ink'

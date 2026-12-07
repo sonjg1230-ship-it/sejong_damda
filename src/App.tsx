@@ -17,6 +17,7 @@ import { OffersSection } from './components/OffersSection';
 import { PartnerAdsSection } from './components/PartnerAdsSection';
 import { PartnerBannerSection } from './components/PartnerBannerSection';
 import { PartnerModal } from './components/PartnerModal';
+import { PickupGallerySection } from './components/PickupGallerySection';
 import { PickupMapSection } from './components/PickupMapSection';
 import { Toast } from './components/Toast';
 import { WishlistModal } from './components/WishlistModal';
@@ -429,6 +430,7 @@ export default function App() {
         <PickupMapSection onJoinProduct={setSelectedProduct} />
         <PartnerAdsSection onOpenAd={setSelectedAd} onOpenPartner={openPartner} />
         <NeighborReviewsSection onShowToast={showToast} />
+        <PickupGallerySection onShowToast={showToast} />
         <HowItWorksSection />
         <PartnerBannerSection onOpenPartner={openPartner} />
       </main>

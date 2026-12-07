@@ -50,6 +50,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#pickup-gallery" className="underline-offset-3 hover:text-forest hover:underline">
+                  픽업 인증
+                </a>
+              </li>
+              <li>
                 <a href="#ads" className="underline-offset-3 hover:text-forest hover:underline">
                   동네 제휴 혜택
                 </a>

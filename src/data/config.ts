@@ -105,6 +105,20 @@ export interface NeighborReview {
   isUserCreated?: boolean;
 }
 
+export interface PickupVerificationPost {
+  id: string;
+  productId: string;
+  productName: string;
+  pickupPlace: string;
+  dong: string;
+  author: string;
+  caption: string;
+  imageUrl: string;
+  dateLabel: string;
+  likes: number;
+  isUserCreated?: boolean;
+}
+
 export const CATEGORIES = ['전체', '과일·농산', '떡·다과', '빵·디저트', '공예·체험'] as const;
 
 export const FILTER_DONGS = ['보람동', '아름동', '도담동', '새롬동', '나성동', '조치원읍'] as const;
@@ -597,6 +611,81 @@ export const INITIAL_NEIGHBOR_REVIEWS: NeighborReview[] = [
     author: '한*수',
     dong: '아름동',
     dateLabel: '11월 17일',
+  },
+];
+
+export const INITIAL_PICKUP_POSTS: PickupVerificationPost[] = [
+  {
+    id: 'pick-1',
+    productId: 'strawberry',
+    productName: '겨울 설향 딸기 2kg',
+    pickupPlace: '보람동 상생장터',
+    dong: '보람동',
+    author: '보람맘',
+    caption: '퇴근길에 상생장터 들러 바로 픽업했어요! 박스 열자마자 달달한 딸기 향이 가득하네요.',
+    imageUrl: '/images/strawberry.webp',
+    dateLabel: '11월 26일',
+    likes: 14,
+  },
+  {
+    id: 'pick-2',
+    productId: 'ricecake',
+    productName: '수제 송편·찹쌀떡 모둠 24구',
+    pickupPlace: '보람동 보람떡방 매장',
+    dong: '소담동',
+    author: '김*준',
+    caption: '당일 아침 만든 떡이라 아직 온기가 남아 있었어요. 쫀득해서 아이들 간식으로 최고입니다.',
+    imageUrl: '/images/ricecake.webp',
+    dateLabel: '11월 25일',
+    likes: 11,
+  },
+  {
+    id: 'pick-3',
+    productId: 'bakery',
+    productName: '수제 베이커리 박스 12종',
+    pickupPlace: '나성동 나성제과',
+    dong: '나성동',
+    author: '이*희',
+    caption: '아침 산책 겸 나성제과에서 수령 완료! 갓 구운 스콘과 크루아상 구성이 정말 알차요.',
+    imageUrl: '/images/bakery.webp',
+    dateLabel: '11월 24일',
+    likes: 19,
+  },
+  {
+    id: 'pick-4',
+    productId: 'hangwa',
+    productName: '전통 한과·차 선물세트',
+    pickupPlace: '도담동 도담한과',
+    dong: '도담동',
+    author: '박*영',
+    caption: '포장이 정갈해서 양가 부모님 선물용으로 두 세트 픽업했어요. 도담 싱싱장터 옆이라 찾기 쉬워요.',
+    imageUrl: '/images/hangwa.webp',
+    dateLabel: '11월 23일',
+    likes: 8,
+  },
+  {
+    id: 'pick-5',
+    productId: 'craft',
+    productName: '새롬 도예 다기 세트 (2인)',
+    pickupPlace: '새롬동 새롬도예공방',
+    dong: '새롬동',
+    author: '정*윤',
+    caption: '공방에서 직접 받아보니 색감이 사진보다 훨씬 은은하고 손에 착 감겨요. 차 마실 맛 나네요.',
+    imageUrl: '/images/craft.webp',
+    dateLabel: '11월 22일',
+    likes: 12,
+  },
+  {
+    id: 'pick-6',
+    productId: 'persimmon',
+    productName: '세종 곶감·대봉 세트 1.5kg',
+    pickupPlace: '조치원읍 문화의거리',
+    dong: '조치원읍',
+    author: '최*호',
+    caption: '조치원역 공영주차장에 대고 5분 만에 픽업했어요. 곶감이 말랑말랑하고 당도가 좋네요!',
+    imageUrl: '/images/persimmon.webp',
+    dateLabel: '11월 21일',
+    likes: 9,
   },
 ];
 
